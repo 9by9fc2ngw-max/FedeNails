@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FedeNails — Viale Traiano 302</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cipria: '#FAF3F4',
+                        blush: '#F3E1E4',
+                        roseSoft: '#D89AA6',
+                        roseDeep: '#B56B7A',
+                        ink: '#262122',
+                        muted: '#786E70',
+                        wa: '#25D366',
+                        waDark: '#1DA851'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        script: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF3F4;
+            color: #262122;
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+    <!-- HEADER COMPATTO -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-roseSoft/25 shadow-sm">
+        <div class="max-w-lg mx-auto px-4 pt-3 pb-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <h1 class="font-serif text-xl font-bold text-ink tracking-tight leading-none">
+                        Fede<span class="text-roseDeep">Nails</span>
+                    </h1>
+                    <p class="text-[11px] font-medium text-muted mt-1 flex items-center gap-1">
+                        <!-- Map Pin SVG -->
+                        <svg class="w-3 h-3 text-roseDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                        <span>Viale Traiano 302</span>
+                    </p>
+                </div>
+                <span id="headerTodayBadge" class="shrink-0 text-[11px] font-semibold bg-blush text-roseDeep px-3 py-1.5 rounded-full border border-roseSoft/30">
+                    0 oggi
+                </span>
+            </div>
+
+            <!-- Barra di ricerca rapida -->
+            <div class="relative">
+                <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input id="globalSearch" type="search" placeholder="Cerca cliente per nome o telefono..."
+                    class="w-full pl-10 pr-9 py-2 text-xs bg-cipria border border-roseSoft/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep transition-all">
+                <button id="clearSearchBtn" type="button" aria-label="Pulisci ricerca"
+                    class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-roseSoft/25 text-muted hover:text-ink flex items-center justify-center">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENUTO PRINCIPALE -->
+    <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4">
+
+        <!-- VIEW 1: AGENDA + CALENDARIO MENSILE -->
+        <section id="viewAgenda" class="fade-in space-y-3.5">
+            <!-- Filtri rapidi -->
+            <div class="grid grid-cols-4 gap-1 bg-white p-1.5 rounded-2xl shadow-sm border border-roseSoft/20">
+                <button type="button" data-filter="giorno" class="filter-pill py-2 px-1 text-[11px] font-semibold rounded-xl transition-all bg-roseDeep text-white shadow-sm">
+                    Giorno
+                </button>
+                <button type="button" data-filter="oggi" class="filter-pill py-2 px-1 text-[11px] font-semibold rounded-xl transition-all text-muted hover:text-ink">
+                    Oggi
+                </button>
+                <button type="button" data-filter="prossimi" class="filter-pill py-2 px-1 text-[11px] font-semibold rounded-xl transition-all text-muted hover:text-ink">
+                    Prossimi
+                </button>
+                <button type="button" data-filter="tutti" class="filter-pill py-2 px-1 text-[11px] font-semibold rounded-xl transition-all text-muted hover:text-ink">
+                    Tutti
+                </button>
+            </div>
+
+            <!-- Calendario Mensile Interattivo -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="calPrevMonth" aria-label="Mese precedente"
+                            class="w-8 h-8 rounded-full bg-cipria hover:bg-blush text-ink flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <h2 id="calMonthTitle" class="font-serif text-base font-bold text-ink capitalize min-w-[136px] text-center">
+                            Mese Anno
+                        </h2>
+                        <button type="button" id="calNextMonth" aria-label="Mese successivo"
+                            class="w-8 h-8 rounded-full bg-cipria hover:bg-blush text-ink flex items-center justify-center transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" id="calTodayBtn"
+                        class="text-[11px] font-semibold text-roseDeep bg-blush hover:bg-roseSoft/30 px-3 py-1.5 rounded-full transition-all">
+                        Oggi
+                    </button>
+                </div>
+
+                <!-- Intestazioni Lun-Dom -->
+                <div class="grid grid-cols-7 gap-1 text-center mb-1.5">
+                    <span class="text-[10px] font-bold uppercase text-muted">Lun</span>
+                    <span class="text-[10px] font-bold uppercase text-muted">Mar</span>
+                    <span class="text-[10px] font-bold uppercase text-muted">Mer</span>
+                    <span class="text-[10px] font-bold uppercase text-muted">Gio</span>
+                    <span class="text-[10px] font-bold uppercase text-muted">Ven</span>
+                    <span class="text-[10px] font-bold uppercase text-muted">Sab</span>
+                    <span class="text-[10px] font-bold uppercase text-roseDeep">Dom</span>
+                </div>
+
+                <!-- Griglia Giorni -->
+                <div id="calendarDaysGrid" class="grid grid-cols-7 gap-1"></div>
+
+                <!-- Legenda Stati -->
+                <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 mt-3 pt-2.5 border-t border-roseSoft/20 text-[10px] text-muted">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Confermato</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-blue-500"></span>Completato</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>In attesa</span>
+                </div>
+            </div>
+
+            <!-- Barra giorno selezionato + Aggiungi -->
+            <div class="flex items-center justify-between gap-2 px-1">
+                <div class="min-w-0">
+                    <h3 id="selectedDayTitle" class="font-serif text-base font-bold text-ink capitalize truncate">Oggi</h3>
+                    <p id="selectedDaySubtitle" class="text-[11px] text-muted">0 appuntamenti</p>
+                </div>
+                <button type="button" id="addInSelectedDayBtn"
+                    class="shrink-0 text-[11px] font-semibold bg-roseDeep hover:bg-roseDeep/90 active:scale-95 text-white px-3 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition-all">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+                    <span>Aggiungi in questo giorno</span>
+                </button>
+            </div>
+
+            <!-- Lista Appuntamenti -->
+            <div id="appointmentsContainer" class="space-y-3"></div>
+
+            <!-- Stato vuoto -->
+            <div id="agendaEmpty" class="hidden text-center py-9 px-6 bg-white rounded-3xl border border-dashed border-roseSoft/50">
+                <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-blush flex items-center justify-center text-roseDeep">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                </div>
+                <h4 class="font-semibold text-ink text-sm">Nessun appuntamento</h4>
+                <p class="text-xs text-muted mt-1">Tocca <strong>+ Aggiungi in questo giorno</strong> per fissare un nuovo orario.</p>
+            </div>
+        </section>
+
+        <!-- VIEW 2: CLIENTI -->
+        <section id="viewClienti" class="hidden fade-in space-y-3.5">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="font-serif text-lg font-bold text-ink">Le tue Clienti</h2>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="toggleSelectAllClientsBtn"
+                        class="hidden text-[11px] font-semibold text-ink bg-white hover:bg-blush px-2.5 py-1 rounded-full border border-roseSoft/30 transition-all">
+                        Seleziona tutte
+                    </button>
+                    <span id="clientsCountBadge" class="text-xs font-semibold text-roseDeep bg-blush px-2.5 py-1 rounded-full">0 clienti</span>
+                </div>
+            </div>
+
+            <!-- Barra azioni bulk clienti spuntate -->
+            <div id="clientsBulkBar" class="hidden bg-ink text-white rounded-2xl px-4 py-3 shadow-md flex items-center justify-between gap-2 fade-in">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="clientsSelectedCount" class="text-xs font-semibold truncate">0 selezionate</span>
+                    <button type="button" id="clearClientSelectionBtn" class="text-[11px] text-blush underline underline-offset-2 shrink-0">
+                        Deseleziona
+                    </button>
+                </div>
+                <button type="button" id="bulkRemoveClientsBtn"
+                    class="shrink-0 bg-red-500 hover:bg-red-600 active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition-all">
+                    Rimuovi selezionate
+                </button>
+            </div>
+
+            <div id="clientsContainer" class="space-y-2.5"></div>
+
+            <div id="clientsEmpty" class="hidden text-center py-10 px-6 bg-white rounded-3xl border border-dashed border-roseSoft/50">
+                <p class="font-semibold text-ink text-sm">Nessuna cliente trovata</p>
+                <p class="text-xs text-muted mt-1">Aggiungi un appuntamento o modifica la ricerca.</p>
+            </div>
+        </section>
+
+        <!-- VIEW 3: INCASSI -->
+        <section id="viewIncassi" class="hidden fade-in space-y-3.5">
+            <h2 class="font-serif text-lg font-bold text-ink px-1">Riepilogo Incassi</h2>
+
+            <!-- Oggi -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-roseDeep">Oggi</span>
+                    <span id="incassiOggiDate" class="text-[11px] text-muted"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-blue-50/80 rounded-2xl p-3 border border-blue-100">
+                        <p class="text-[11px] font-medium text-blue-700">Incassati</p>
+                        <p id="incassiOggiDone" class="text-xl font-bold text-blue-900 mt-0.5">€ 0</p>
+                    </div>
+                    <div class="bg-blush/70 rounded-2xl p-3 border border-roseSoft/25">
+                        <p class="text-[11px] font-medium text-roseDeep">Previsti</p>
+                        <p id="incassiOggiPlanned" class="text-xl font-bold text-ink mt-0.5">€ 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settimana & Mese -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-roseDeep">Settimana</span>
+                    <div class="mt-2.5 space-y-2">
+                        <div>
+                            <p class="text-[10px] text-muted">Incassati</p>
+                            <p id="incassiWeekDone" class="text-lg font-bold text-blue-800">€ 0</p>
+                        </div>
+                        <div class="pt-1.5 border-t border-roseSoft/20">
+                            <p class="text-[10px] text-muted">Previsti</p>
+                            <p id="incassiWeekPlanned" class="text-sm font-semibold text-ink">€ 0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-roseDeep">Mese</span>
+                    <div class="mt-2.5 space-y-2">
+                        <div>
+                            <p class="text-[10px] text-muted">Incassati</p>
+                            <p id="incassiMonthDone" class="text-lg font-bold text-blue-800">€ 0</p>
+                        </div>
+                        <div class="pt-1.5 border-t border-roseSoft/20">
+                            <p class="text-[10px] text-muted">Previsti</p>
+                            <p id="incassiMonthPlanned" class="text-sm font-semibold text-ink">€ 0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dettaglio movimenti -->
+            <div class="bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-ink mb-2">Movimenti del mese</h3>
+                <div id="transactionsList" class="divide-y divide-roseSoft/20"></div>
+            </div>
+        </section>
+
+        <!-- BANNER SPONSOR UFFICIALE (Sempre visibile sopra la nav inferiore) -->
+        <section class="mt-6 mb-4">
+            <div class="rounded-3xl p-5 shadow-md border border-neutral-800 text-center" style="background-color:#000000;">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-neutral-400 mb-2">Sponsor Ufficiale</p>
+                <div class="flex flex-col items-center justify-center leading-none select-none">
+                    <span class="text-3xl sm:text-4xl font-light tracking-wider lowercase" style="color:#8f2840; font-family:'Inter', sans-serif;">rebel nails</span>
+                    <span class="text-2xl sm:text-3xl text-white italic -mt-1.5" style="font-family:'Caveat', 'Playfair Display', cursive;">Talent</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- NAVIGAZIONE INFERIORE FISSA (3 schede) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-roseSoft/25 shadow-[0_-4px_18px_rgba(38,33,34,0.06)]">
+        <div class="max-w-lg mx-auto grid grid-cols-3 px-2 py-2">
+            <button type="button" data-view="agenda" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl text-roseDeep transition-all">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <span class="text-[11px] font-semibold">Agenda</span>
+            </button>
+            <button type="button" data-view="clienti" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl text-muted hover:text-ink transition-all">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path stroke-linecap="round" d="M21 20v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span class="text-[11px] font-semibold">Clienti</span>
+            </button>
+            <button type="button" data-view="incassi" class="nav-tab flex flex-col items-center justify-center py-1 rounded-2xl text-muted hover:text-ink transition-all">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 7a6 6 0 100 10M4 10h9M4 14h9"/>
+                </svg>
+                <span class="text-[11px] font-semibold">Incassi</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODALE: NUOVO / MODIFICA APPUNTAMENTO -->
+    <div id="appointmentModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs">
+        <div class="bg-white w-full sm:max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col fade-in overflow-hidden">
+            <div class="px-5 py-4 border-b border-roseSoft/25 flex items-center justify-between bg-cipria/70">
+                <div>
+                    <h2 id="apptModalTitle" class="font-serif text-lg font-bold text-ink">Nuovo Appuntamento</h2>
+                    <p id="apptModalSubtitle" class="hidden text-[11px] text-amber-700 font-medium">
+                        Cambiando data o ora verrà segnato come Spostato.
+                    </p>
+                </div>
+                <button type="button" id="closeApptModalBtn" class="w-8 h-8 rounded-full bg-white border border-roseSoft/25 flex items-center justify-center text-muted hover:text-ink">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            <form id="appointmentForm" class="p-5 overflow-y-auto space-y-3.5">
+                <input type="hidden" id="editingApptId" value="">
+
+                <div>
+                    <label for="fClientName" class="block text-xs font-semibold text-ink mb-1">Nome Cliente *</label>
+                    <input type="text" id="fClientName" required placeholder="Es. Giulia Rossi"
+                        class="w-full px-3.5 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                </div>
+
+                <div>
+                    <label for="fClientPhone" class="block text-xs font-semibold text-ink mb-1">Telefono / WhatsApp</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-muted">+39</span>
+                        <input type="tel" id="fClientPhone" placeholder="333 123 4567"
+                            class="w-full pl-11 pr-3.5 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="fTreatment" class="block text-xs font-semibold text-ink mb-1">Trattamento *</label>
+                        <select id="fTreatment" required
+                            class="w-full px-2.5 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                            <option value="Copertura gel">Copertura gel</option>
+                            <option value="Copertura acrygel">Copertura acrygel</option>
+                            <option value="Semipermanente rinforzato">Semipermanente rinforzato</option>
+                            <option value="Pedicure+semipermanente">Pedicure+semipermanente</option>
+                            <option value="Pedicure">Pedicure</option>
+                            <option value="Ricostruzione">Ricostruzione</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fStatus" class="block text-xs font-semibold text-ink mb-1">Stato *</label>
+                        <select id="fStatus" required
+                            class="w-full px-2.5 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                            <option value="Confermato">Confermato</option>
+                            <option value="In attesa">In attesa</option>
+                            <option value="Completato">Completato</option>
+                            <option value="No-show">No-show</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="fDate" class="block text-xs font-semibold text-ink mb-1">Data *</label>
+                        <input type="date" id="fDate" required
+                            class="w-full px-3 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                    </div>
+                    <div>
+                        <label for="fTime" class="block text-xs font-semibold text-ink mb-1">Ora *</label>
+                        <input type="time" id="fTime" required
+                            class="w-full px-3 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="fDuration" class="block text-xs font-semibold text-ink mb-1">Durata (min)</label>
+                        <select id="fDuration"
+                            class="w-full px-3 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                            <option value="30">30 min</option>
+                            <option value="45">45 min</option>
+                            <option value="60" selected>60 min</option>
+                            <option value="90">90 min</option>
+                            <option value="120">120 min</option>
+                            <option value="150">150 min</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="fPrice" class="block text-xs font-semibold text-ink mb-1">Prezzo (€)</label>
+                        <input type="number" id="fPrice" min="0" step="0.5" placeholder="35"
+                            class="w-full px-3 py-2.5 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="fNotes" class="block text-xs font-semibold text-ink mb-1">Note</label>
+                    <textarea id="fNotes" rows="2" placeholder="Colore, forma, richieste particolari..."
+                        class="w-full px-3.5 py-2 text-sm bg-cipria/70 border border-roseSoft/35 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/30 focus:border-roseDeep resize-none"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3.5 bg-roseDeep hover:bg-roseDeep/90 active:scale-[0.99] text-white font-semibold text-sm rounded-2xl shadow-md transition-all">
+                    <span id="saveApptBtnText">Salva Appuntamento</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODALE: SCHEDA CLIENTE -->
+    <div id="clientModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs">
+        <div class="bg-white w-full sm:max-w-md max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col fade-in overflow-hidden">
+            <div class="px-5 py-4 border-b border-roseSoft/25 flex items-center justify-between bg-cipria/70">
+                <div>
+                    <h2 id="cpName" class="font-serif text-lg font-bold text-ink">Scheda Cliente</h2>
+                    <p id="cpPhone" class="text-xs text-muted mt-0.5"></p>
+                </div>
+                <button type="button" id="closeClientModalBtn" class="w-8 h-8 rounded-full bg-white border border-roseSoft/25 flex items-center justify-center text-muted hover:text-ink">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-blush/60 rounded-2xl p-3 text-center border border-roseSoft/25">
+                        <p class="text-[10px] font-semibold uppercase text-roseDeep">Visite</p>
+                        <p id="cpVisits" class="text-lg font-bold text-ink mt-0.5">0</p>
+                    </div>
+                    <div class="bg-blue-50/70 rounded-2xl p-3 text-center border border-blue-100">
+                        <p class="text-[10px] font-semibold uppercase text-blue-700">Speso</p>
+                        <p id="cpSpent" class="text-lg font-bold text-blue-900 mt-0.5">€ 0</p>
+                    </div>
+                    <div class="bg-cipria rounded-2xl p-3 text-center border border-roseSoft/20">
+                        <p class="text-[10px] font-semibold uppercase text-muted">Ultima</p>
+                        <p id="cpLastVisit" class="text-xs font-bold text-ink mt-1.5">-</p>
+                    </div>
+                </div>
+
+                <div class="bg-cipria/70 rounded-2xl p-4 border border-roseSoft/25 space-y-3">
+                    <div>
+                        <label for="cpPref" class="block text-xs font-semibold text-ink mb-1">Forma / Colore preferiti</label>
+                        <input type="text" id="cpPref" placeholder="Es. Mandorla corta, lattiginoso"
+                            class="w-full px-3 py-2 text-xs bg-white border border-roseSoft/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/25">
+                    </div>
+                    <div>
+                        <label for="cpDelicate" class="block text-xs font-semibold text-ink mb-1">Note delicate</label>
+                        <textarea id="cpDelicate" rows="2" placeholder="Es. Cuticole sensibili, allergie, unghie fragili..."
+                            class="w-full px-3 py-2 text-xs bg-white border border-roseSoft/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-roseDeep/25 resize-none"></textarea>
+                    </div>
+                    <button type="button" id="saveClientNotesBtn"
+                        class="w-full py-2.5 bg-roseDeep text-white text-xs font-semibold rounded-xl hover:bg-roseDeep/90 transition-all">
+                        Salva Scheda Cliente
+                    </button>
+                    <button type="button" id="removeSingleClientBtn"
+                        class="w-full py-2.5 bg-white text-red-600 border border-red-200 text-xs font-semibold rounded-xl hover:bg-red-50 transition-all">
+                        Rimuovi cliente...
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-ink mb-2">Cronologia Appuntamenti</h3>
+                    <div id="cpHistoryList" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE: CONFERMA RIMOZIONE CLIENTI (SINGOLA O MULTIPLA) -->
+    <div id="removeClientsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-5">
+        <div class="bg-white rounded-3xl shadow-xl max-w-sm w-full p-6 fade-in space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-50 text-red-600 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3M4 7h16"/>
+                    </svg>
+                </div>
+                <h3 id="removeClientsTitle" class="font-semibold text-ink text-base">Rimuovi clienti selezionate</h3>
+                <p id="removeClientsSummary" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-2 text-left">
+                <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-cipria border border-roseSoft/30 cursor-pointer">
+                    <input type="radio" name="removeClientMode" value="notes_only" checked class="mt-0.5 accent-roseDeep">
+                    <div>
+                        <p class="text-xs font-semibold text-ink">Rimuovi solo scheda e note</p>
+                        <p class="text-[11px] text-muted">Cancella forma/colore e note delicate, ma mantiene gli appuntamenti in agenda e incassi.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-red-50/70 border border-red-200 cursor-pointer">
+                    <input type="radio" name="removeClientMode" value="with_appts" class="mt-0.5 accent-red-600">
+                    <div>
+                        <p class="text-xs font-semibold text-red-700">Rimozione completa (+ appuntamenti)</p>
+                        <p class="text-[11px] text-red-600/90">Elimina scheda, note e tutti gli appuntamenti associati (aggiorna anche gli incassi).</p>
+                    </div>
+                </label>
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+                <button type="button" id="cancelRemoveClientsBtn" class="flex-1 py-2.5 text-xs font-semibold text-ink bg-cipria rounded-xl hover:bg-blush transition-all">
+                    Annulla
+                </button>
+                <button type="button" id="confirmRemoveClientsBtn" class="flex-1 py-2.5 text-xs font-semibold text-white bg-red-600 rounded-xl hover:bg-red-700 transition-all">
+                    Conferma rimozione
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE: CONFERMA ELIMINAZIONE -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-5">
+        <div class="bg-white rounded-3xl shadow-xl max-w-xs w-full p-6 text-center fade-in">
+            <h3 class="font-semibold text-ink text-base">Eliminare appuntamento?</h3>
+            <p id="deleteModalText" class="text-xs text-muted mt-1.5 leading-relaxed"></p>
+            <div class="flex items-center gap-2.5 mt-5">
+                <button type="button" id="cancelDeleteBtn" class="flex-1 py-2.5 text-xs font-semibold text-ink bg-cipria rounded-xl hover:bg-blush transition-all">
+                    Annulla
+                </button>
+                <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 text-xs font-semibold text-white bg-red-500 rounded-xl hover:bg-red-600 transition-all">
+                    Elimina
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg">
+        <span id="toastText">Salvato!</span>
+    </div>
+
+    <script>
+        (function () {
+            const STUDIO_ADDRESS = 'Viale Traiano 302';
+            const STORAGE_APPTS = 'fedenails_appts_v3';
+            const STORAGE_CLIENTS = 'fedenails_clients_v3';
+
+            let currentView = 'agenda';
+            let currentFilter = 'giorno';
+            let searchQuery = '';
+            let pendingDeleteId = null;
+            let activeClientKey = null;
+            let selectedClientKeys = new Set();
+            let pendingClientKeysToRemove = [];
+
+            const todayObj = new Date();
+            let calYear = todayObj.getFullYear();
+            let calMonth = todayObj.getMonth();
+
+            // --- DATE HELPERS ---
+            function toISODate(d) {
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function getTodayISO() {
+                return toISODate(new Date());
+            }
+
+            function makeMonthDateISO(dayOffsetFromToday) {
+                const d = new Date();
+                d.setDate(d.getDate() + dayOffsetFromToday);
+                return toISODate(d);
+            }
+
+            function formatDateIT(iso) {
+                if (!iso) return '';
+                const parts = iso.split('-');
+                return parts[2] + '/' + parts[1] + '/' + parts[0];
+            }
+
+            function formatLongDateIT(iso) {
+                if (!iso) return '';
+                const parts = iso.split('-').map(Number);
+                const d = new Date(parts[0], parts[1] - 1, parts[2]);
+                return d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+            }
+
+            function getEndTime(timeStr, durationMin) {
+                const p = (timeStr || '10:00').split(':').map(Number);
+                const total = p[0] * 60 + p[1] + (parseInt(durationMin, 10) || 60);
+                const h = String(Math.floor(total / 60) % 24).padStart(2, '0');
+                const m = String(total % 60).padStart(2, '0');
+                return h + ':' + m;
+            }
+
+            function getStartOfWeekISO() {
+                const now = new Date();
+                const day = now.getDay();
+                const diff = now.getDate() - day + (day === 0 ? -6 : 1);
+                const mon = new Date(now.getFullYear(), now.getMonth(), diff);
+                return toISODate(mon);
+            }
+
+            function getEndOfWeekISO() {
+                const parts = getStartOfWeekISO().split('-').map(Number);
+                const sun = new Date(parts[0], parts[1] - 1, parts[2] + 6);
+                return toISODate(sun);
+            }
+
+            function formatEuro(val) {
+                const n = parseFloat(val) || 0;
+                return '€ ' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
+            }
+
+            function escapeHtml(str) {
+                return String(str || '').replace(/[&<>"']/g, function (m) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+                });
+            }
+
+            function cleanPhoneWA(phone) {
+                let d = String(phone || '').replace(/\D/g, '');
+                if (!d) return '';
+                if (d.startsWith('0039')) d = d.slice(2);
+                else if (!d.startsWith('39') && d.length <= 10) d = '39' + d;
+                return d;
+            }
+
+            function getClientKey(name, phone) {
+                return String(name || '').trim().toLowerCase() + '|' + String(phone || '').replace(/\D/g, '').slice(-8);
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                document.getElementById('toastText').textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(function () {
+                    el.classList.add('hidden');
+                }, 2400);
+            }
+
+            let selectedDateISO = getTodayISO();
+
+            // --- STORAGE ---
+            function loadAppointments() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_APPTS);
+                    if (raw === null) {
+                        const y = todayObj.getFullYear();
+                        const m = todayObj.getMonth();
+                        const lastDay = new Date(y, m + 1, 0).getDate();
+                        const safeDay = function (d) {
+                            const clamped = Math.min(Math.max(1, d), lastDay);
+                            return toISODate(new Date(y, m, clamped));
+                        };
+                        const tDay = todayObj.getDate();
+
+                        const sample = [
+                            {
+                                id: 'demo-1',
+                                clientName: 'Martina Bianchi',
+                                clientPhone: '3331234567',
+                                treatment: 'Copertura gel',
+                                date: safeDay(tDay),
+                                time: '10:00',
+                                duration: 90,
+                                price: 35,
+                                status: 'Completato',
+                                notes: 'Rosso ciliegia con accento glitter',
+                                rescheduled: false
+                            },
+                            {
+                                id: 'demo-2',
+                                clientName: 'Giulia Conti',
+                                clientPhone: '3479876543',
+                                treatment: 'Semipermanente rinforzato',
+                                date: safeDay(tDay),
+                                time: '16:00',
+                                duration: 60,
+                                price: 25,
+                                status: 'Confermato',
+                                notes: 'Nude lattiginoso, mandorla corta',
+                                rescheduled: false
+                            },
+                            {
+                                id: 'demo-3',
+                                clientName: 'Chiara Esposito',
+                                clientPhone: '3395551234',
+                                treatment: 'Ricostruzione',
+                                date: safeDay(tDay > 25 ? tDay - 3 : tDay + 1),
+                                time: '11:00',
+                                duration: 120,
+                                price: 50,
+                                status: 'In attesa',
+                                notes: 'French sottile bianca',
+                                rescheduled: true,
+                                previousDate: safeDay(tDay),
+                                previousTime: '18:00'
+                            },
+                            {
+                                id: 'demo-4',
+                                clientName: 'Sofia Moretti',
+                                clientPhone: '3401122334',
+                                treatment: 'Pedicure+semipermanente',
+                                date: safeDay(tDay > 10 ? 5 : 15),
+                                time: '14:30',
+                                duration: 90,
+                                price: 40,
+                                status: 'Completato',
+                                notes: 'Bordeaux lucido',
+                                rescheduled: false
+                            },
+                            {
+                                id: 'demo-5',
+                                clientName: 'Elena Russo',
+                                clientPhone: '3486655443',
+                                treatment: 'Copertura acrygel',
+                                date: safeDay(tDay > 20 ? 12 : 22),
+                                time: '09:30',
+                                duration: 90,
+                                price: 40,
+                                status: 'Confermato',
+                                notes: 'Rinforzo unghie fragili',
+                                rescheduled: false
+                            }
+                        ];
+                        localStorage.setItem(STORAGE_APPTS, JSON.stringify(sample));
+                        return sample;
+                    }
+                    return JSON.parse(raw) || [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveAppointments(list) {
+                try {
+                    localStorage.setItem(STORAGE_APPTS, JSON.stringify(list));
+                } catch (e) {}
+            }
+
+            function loadClientNotes() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_CLIENTS);
+                    return raw ? JSON.parse(raw) : {};
+                } catch (e) {
+                    return {};
+                }
+            }
+
+            function saveClientNotes(obj) {
+                try {
+                    localStorage.setItem(STORAGE_CLIENTS, JSON.stringify(obj));
+                } catch (e) {}
+            }
+
+            let appointments = loadAppointments();
+            let clientNotes = loadClientNotes();
+
+            // --- STATUS HELPERS ---
+            function getStatusClasses(status) {
+                if (status === 'Confermato') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                if (status === 'Completato') return 'bg-blue-50 text-blue-700 border-blue-200';
+                if (status === 'In attesa') return 'bg-amber-50 text-amber-700 border-amber-200';
+                if (status === 'No-show') return 'bg-red-50 text-red-700 border-red-200';
+                return 'bg-gray-50 text-gray-700 border-gray-200';
+            }
+
+            function getStatusDotColor(status) {
+                if (status === 'Confermato') return 'bg-emerald-500';
+                if (status === 'Completato') return 'bg-blue-500';
+                if (status === 'In attesa') return 'bg-amber-400';
+                return 'bg-red-400';
+            }
+
+            // --- WHATSAPP & CALENDAR LINKS ---
+            function getWaReminderUrl(a) {
+                const phone = cleanPhoneWA(a.clientPhone);
+                const msg = 'Ciao ' + a.clientName + ', ti ricordo il tuo appuntamento da FedeNails per ' + a.treatment + ' il giorno ' + formatDateIT(a.date) + ' alle ' + a.time + ' (' + STUDIO_ADDRESS + '). Ti aspetto!';
+                return (phone ? 'https://wa.me/' + phone : 'https://wa.me/') + '?text=' + encodeURIComponent(msg);
+            }
+
+            function getWaChangeUrl(a) {
+                const phone = cleanPhoneWA(a.clientPhone);
+                const msg = 'Ciao ' + a.clientName + ', ti confermo che il tuo appuntamento da FedeNails per ' + a.treatment + ' è stato spostato a ' + formatDateIT(a.date) + ' alle ' + a.time + ' (' + STUDIO_ADDRESS + '). Ti aspetto!';
+                return (phone ? 'https://wa.me/' + phone : 'https://wa.me/') + '?text=' + encodeURIComponent(msg);
+            }
+
+            function toICSDateTime(dateStr, timeStr, addMinutes) {
+                const d = dateStr.split('-').map(Number);
+                const t = (timeStr || '10:00').split(':').map(Number);
+                const dt = new Date(d[0], d[1] - 1, d[2], t[0], t[1], 0);
+                if (addMinutes) dt.setMinutes(dt.getMinutes() + addMinutes);
+                const pad = function (n) { return String(n).padStart(2, '0'); };
+                return dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + 'T' + pad(dt.getHours()) + pad(dt.getMinutes()) + '00';
+            }
+
+            function downloadICS(a) {
+                const start = toICSDateTime(a.date, a.time, 0);
+                const end = toICSDateTime(a.date, a.time, parseInt(a.duration, 10) || 60);
+                const uid = a.id + '@fedenails';
+                const ics = [
+                    'BEGIN:VCALENDAR',
+                    'VERSION:2.0',
+                    'PRODID:-//FedeNails//Agenda//IT',
+                    'CALSCALE:GREGORIAN',
+                    'BEGIN:VEVENT',
+                    'UID:' + uid,
+                    'DTSTAMP:' + start,
+                    'DTSTART:' + start,
+                    'DTEND:' + end,
+                    'SUMMARY:FedeNails - ' + a.treatment,
+                    'LOCATION:' + STUDIO_ADDRESS,
+                    'DESCRIPTION:Appuntamento di ' + a.clientName + ' per ' + a.treatment + (a.notes ? ' - ' + a.notes : ''),
+                    'BEGIN:VALARM',
+                    'TRIGGER:-PT24H',
+                    'ACTION:DISPLAY',
+                    'DESCRIPTION:Promemoria FedeNails domani alle ' + a.time,
+                    'END:VALARM',
+                    'BEGIN:VALARM',
+                    'TRIGGER:-PT2H',
+                    'ACTION:DISPLAY',
+                    'DESCRIPTION:Promemoria FedeNails tra 2 ore (' + a.time + ')',
+                    'END:VALARM',
+                    'END:VEVENT',
+                    'END:VCALENDAR'
+                ].join('\r\n');
+
+                const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'fedenails-' + a.date + '-' + a.time.replace(':', '') + '.ics';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                showToast('File .ics scaricato!');
+            }
+
+            function getGoogleCalendarUrl(a) {
+                const start = toICSDateTime(a.date, a.time, 0);
+                const end = toICSDateTime(a.date, a.time, parseInt(a.duration, 10) || 60);
+                const params = new URLSearchParams({
+                    action: 'TEMPLATE',
+                    text: 'FedeNails - ' + a.treatment,
+                    dates: start + '/' + end,
+                    location: STUDIO_ADDRESS,
+                    details: 'Appuntamento di ' + a.clientName + (a.notes ? ' — ' + a.notes : '')
+                });
+                return 'https://calendar.google.com/calendar/render?' + params.toString();
+            }
+
+            // --- RENDER CALENDARIO MENSILE ---
+            function renderCalendar() {
+                const grid = document.getElementById('calendarDaysGrid');
+                const title = document.getElementById('calMonthTitle');
+                const monthDate = new Date(calYear, calMonth, 1);
+                title.textContent = monthDate.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+
+                const byDate = {};
+                appointments.forEach(function (a) {
+                    if (!byDate[a.date]) byDate[a.date] = [];
+                    byDate[a.date].push(a);
+                });
+
+                const today = getTodayISO();
+                const firstWeekday = (monthDate.getDay() + 6) % 7; // Lun=0 ... Dom=6
+                const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+                grid.innerHTML = '';
+
+                for (let i = 0; i < firstWeekday; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'h-12';
+                    grid.appendChild(empty);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const iso = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+                    const dayAppts = byDate[iso] || [];
+                    const isToday = iso === today;
+                    const isSelected = iso === selectedDateISO && currentFilter === 'giorno';
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'h-12 rounded-2xl flex flex-col items-center justify-center relative transition-all border ' + (
+                        isSelected
+                            ? 'bg-roseDeep text-white border-roseDeep shadow-sm'
+                            : isToday
+                                ? 'bg-blush text-roseDeep border-roseSoft font-bold'
+                                : 'bg-cipria/60 hover:bg-blush/70 text-ink border-transparent'
+                    );
+
+                    const countBadge = dayAppts.length > 0
+                        ? '<span class="absolute top-0.5 right-1 text-[8px] font-bold ' + (isSelected ? 'text-white/90' : 'text-roseDeep') + '">' + dayAppts.length + '</span>'
+                        : '';
+
+                    let dotsHtml = '';
+                    if (dayAppts.length > 0) {
+                        dotsHtml = '<div class="flex items-center gap-0.5 mt-0.5">' +
+                            dayAppts.slice(0, 3).map(function (a) {
+                                const c = isSelected ? 'bg-white' : getStatusDotColor(a.status);
+                                return '<span class="w-1.5 h-1.5 rounded-full ' + c + '"></span>';
+                            }).join('') +
+                            '</div>';
+                    }
+
+                    btn.innerHTML = countBadge + '<span class="text-xs font-semibold leading-none">' + day + '</span>' + dotsHtml;
+                    btn.addEventListener('click', function () {
+                        selectedDateISO = iso;
+                        currentFilter = 'giorno';
+                        syncFilterPills();
+                        renderAgenda();
+                    });
+                    grid.appendChild(btn);
+                }
+            }
+
+            function syncFilterPills() {
+                document.querySelectorAll('.filter-pill').forEach(function (pill) {
+                    const active = pill.dataset.filter === currentFilter;
+                    pill.classList.toggle('bg-roseDeep', active);
+                    pill.classList.toggle('text-white', active);
+                    pill.classList.toggle('shadow-sm', active);
+                    pill.classList.toggle('text-muted', !active);
+                });
+            }
+
+            // --- RENDER AGENDA ---
+            function renderAgenda() {
+                const today = getTodayISO();
+                const todayCount = appointments.filter(function (a) { return a.date === today; }).length;
+                document.getElementById('headerTodayBadge').textContent = todayCount + ' oggi';
+
+                renderCalendar();
+
+                let list = appointments.slice();
+                const dayTitle = document.getElementById('selectedDayTitle');
+                const daySub = document.getElementById('selectedDaySubtitle');
+                const addBtn = document.getElementById('addInSelectedDayBtn');
+
+                if (currentFilter === 'giorno') {
+                    list = list.filter(function (a) { return a.date === selectedDateISO; });
+                    dayTitle.textContent = selectedDateISO === today ? 'Oggi • ' + formatLongDateIT(selectedDateISO) : formatLongDateIT(selectedDateISO);
+                    addBtn.classList.remove('hidden');
+                } else if (currentFilter === 'oggi') {
+                    selectedDateISO = today;
+                    list = list.filter(function (a) { return a.date === today; });
+                    dayTitle.textContent = 'Oggi • ' + formatLongDateIT(today);
+                    addBtn.classList.remove('hidden');
+                } else if (currentFilter === 'prossimi') {
+                    list = list.filter(function (a) { return a.date >= today; });
+                    dayTitle.textContent = 'Prossimi appuntamenti';
+                    addBtn.classList.add('hidden');
+                } else {
+                    dayTitle.textContent = 'Tutti gli appuntamenti';
+                    addBtn.classList.add('hidden');
+                }
+
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const qd = q.replace(/\s+/g, '');
+                    list = list.filter(function (a) {
+                        return (a.clientName || '').toLowerCase().includes(q) ||
+                               (a.clientPhone || '').replace(/\s+/g, '').includes(qd);
+                    });
+                }
+
+                list.sort(function (a, b) {
+                    return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time);
+                });
+
+                daySub.textContent = list.length + ' appuntament' + (list.length === 1 ? 'o' : 'i');
+
+                const container = document.getElementById('appointmentsContainer');
+                const empty = document.getElementById('agendaEmpty');
+                container.innerHTML = '';
+
+                if (list.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                list.forEach(function (a) {
+                    const endTime = getEndTime(a.time, a.duration);
+                    const cKey = getClientKey(a.clientName, a.clientPhone);
+                    const dateLabel = a.date === today ? 'Oggi' : formatDateIT(a.date);
+
+                    const card = document.createElement('article');
+                    card.className = 'bg-white rounded-3xl p-4 shadow-sm border border-roseSoft/25 fade-in';
+                    card.innerHTML =
+                        '<div class="flex items-start justify-between gap-2.5">' +
+                            '<div class="flex items-start gap-3 min-w-0">' +
+                                '<div class="flex flex-col items-center justify-center min-w-[66px] py-2 px-1.5 rounded-2xl ' + (a.rescheduled ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blush text-roseDeep') + '">' +
+                                    '<span class="text-sm font-bold leading-none">' + escapeHtml(a.time) + '</span>' +
+                                    '<span class="text-[9px] opacity-75 mt-0.5">' + endTime + '</span>' +
+                                    '<span class="text-[10px] font-semibold mt-1">' + dateLabel + '</span>' +
+                                '</div>' +
+                                '<div class="min-w-0">' +
+                                    '<div class="flex items-center flex-wrap gap-1.5">' +
+                                        '<button type="button" data-client="' + escapeHtml(cKey) + '" class="open-client-btn font-semibold text-ink hover:text-roseDeep text-left text-base leading-tight underline decoration-roseSoft/60 underline-offset-2">' +
+                                            escapeHtml(a.clientName) +
+                                        '</button>' +
+                                        (a.rescheduled ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Spostato</span>' : '') +
+                                    '</div>' +
+                                    '<p class="text-xs font-medium text-roseDeep mt-0.5">' + escapeHtml(a.treatment) + '</p>' +
+                                    '<p class="text-[11px] text-muted mt-0.5">' + (a.duration || 60) + ' min' + (a.clientPhone ? ' • ' + escapeHtml(a.clientPhone) : '') + '</p>' +
+                                    (a.rescheduled && a.previousDate ? '<p class="text-[10px] text-amber-800 mt-1">Prima: <span class="line-through">' + formatDateIT(a.previousDate) + ' alle ' + escapeHtml(a.previousTime) + '</span></p>' : '') +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1 shrink-0">' +
+                                '<button type="button" data-edit="' + escapeHtml(a.id) + '" title="Modifica / Sposta" class="edit-btn w-8 h-8 rounded-full bg-blush/80 text-roseDeep hover:bg-blush flex items-center justify-center">' +
+                                    '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
+                                '</button>' +
+                                '<button type="button" data-del="' + escapeHtml(a.id) + '" title="Elimina" class="del-btn w-8 h-8 rounded-full text-muted hover:text-red-500 hover:bg-red-50 flex items-center justify-center">' +
+                                    '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>' +
+                                '</button>' +
+                            '</div>' +
+                        '</div>' +
+
+                        '<div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 bg-cipria rounded-xl border border-roseSoft/20">' +
+                            '<div class="flex items-center gap-1.5">' +
+                                '<span class="text-[11px] text-muted">Stato:</span>' +
+                                '<select data-status-id="' + escapeHtml(a.id) + '" class="status-select text-[11px] font-semibold px-2 py-1 rounded-lg border ' + getStatusClasses(a.status) + ' focus:outline-none">' +
+                                    '<option value="Confermato"' + (a.status === 'Confermato' ? ' selected' : '') + '>Confermato</option>' +
+                                    '<option value="In attesa"' + (a.status === 'In attesa' ? ' selected' : '') + '>In attesa</option>' +
+                                    '<option value="Completato"' + (a.status === 'Completato' ? ' selected' : '') + '>Completato</option>' +
+                                    '<option value="No-show"' + (a.status === 'No-show' ? ' selected' : '') + '>No-show</option>' +
+                                '</select>' +
+                            '</div>' +
+                            '<span class="text-xs font-bold text-roseDeep">' + formatEuro(a.price) + '</span>' +
+                        '</div>' +
+
+                        (a.notes ? '<p class="mt-2 px-3 py-2 bg-white border border-roseSoft/20 rounded-xl text-xs text-muted">' + escapeHtml(a.notes) + '</p>' : '') +
+
+                        '<div class="mt-3 pt-3 border-t border-roseSoft/20 space-y-2">' +
+                            '<div class="grid ' + (a.rescheduled ? 'grid-cols-2' : 'grid-cols-1') + ' gap-2">' +
+                                '<a href="' + getWaReminderUrl(a) + '" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2.5 bg-wa hover:bg-waDark text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm">' +
+                                    '<span>' + (a.rescheduled ? 'Promemoria WA' : 'Promemoria WhatsApp') + '</span>' +
+                                '</a>' +
+                                (a.rescheduled
+                                    ? '<a href="' + getWaChangeUrl(a) + '" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2.5 bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 shadow-sm"><span>Avvisa cambio</span></a>'
+                                    : '') +
+                            '</div>' +
+                            '<div class="grid grid-cols-2 gap-2">' +
+                                '<button type="button" data-ics="' + escapeHtml(a.id) + '" class="ics-btn py-2 px-2 bg-blush hover:bg-roseSoft/30 text-roseDeep text-[11px] font-semibold rounded-xl">Scarica .ics</button>' +
+                                '<a href="' + getGoogleCalendarUrl(a) + '" target="_blank" rel="noopener noreferrer" class="py-2 px-2 bg-cipria hover:bg-blush text-ink text-[11px] font-semibold rounded-xl border border-roseSoft/25 text-center">Google Calendar</a>' +
+                            '</div>' +
+                        '</div>';
+
+                    container.appendChild(card);
+                });
+
+                container.querySelectorAll('.open-client-btn').forEach(function (b) {
+                    b.addEventListener('click', function () { openClientModal(b.dataset.client); });
+                });
+                container.querySelectorAll('.edit-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        const found = appointments.find(function (x) { return x.id === b.dataset.edit; });
+                        if (found) openApptModal(found);
+                    });
+                });
+                container.querySelectorAll('.del-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        const found = appointments.find(function (x) { return x.id === b.dataset.del; });
+                        if (found) {
+                            pendingDeleteId = found.id;
+                            document.getElementById('deleteModalText').textContent = 'Rimuovere ' + found.clientName + ' (' + formatDateIT(found.date) + ' alle ' + found.time + ')?';
+                            const m = document.getElementById('deleteModal');
+                            m.classList.remove('hidden');
+                            m.classList.add('flex');
+                        }
+                    });
+                });
+                container.querySelectorAll('.status-select').forEach(function (sel) {
+                    sel.addEventListener('change', function () {
+                        const id = sel.dataset.statusId;
+                        const idx = appointments.findIndex(function (x) { return x.id === id; });
+                        if (idx !== -1) {
+                            appointments[idx].status = sel.value;
+                            saveAppointments(appointments);
+                            renderAgenda();
+                            showToast('Stato aggiornato: ' + sel.value);
+                        }
+                    });
+                });
+                container.querySelectorAll('.ics-btn').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        const found = appointments.find(function (x) { return x.id === b.dataset.ics; });
+                        if (found) downloadICS(found);
+                    });
+                });
+            }
+
+            // --- CLIENTI ---
+            function buildClientsMap() {
+                const map = {};
+                appointments.forEach(function (a) {
+                    const key = getClientKey(a.clientName, a.clientPhone);
+                    if (!map[key]) {
+                        map[key] = { key: key, name: a.clientName, phone: a.clientPhone, appts: [], totalSpent: 0, lastDate: '' };
+                    }
+                    map[key].appts.push(a);
+                    if (a.status === 'Completato') map[key].totalSpent += (parseFloat(a.price) || 0);
+                    if (!map[key].lastDate || a.date > map[key].lastDate) map[key].lastDate = a.date;
+                });
+                return map;
+            }
+
+            function renderClienti() {
+                const map = buildClientsMap();
+                let clients = Object.values(map).sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const qd = q.replace(/\s+/g, '');
+                    clients = clients.filter(function (c) {
+                        return c.name.toLowerCase().includes(q) || (c.phone || '').replace(/\s+/g, '').includes(qd);
+                    });
+                }
+
+                // Pulisce eventuali chiavi non più presenti
+                const visibleKeys = new Set(clients.map(function (c) { return c.key; }));
+                Array.from(selectedClientKeys).forEach(function (k) {
+                    if (!map[k]) selectedClientKeys.delete(k);
+                });
+
+                const allVisibleSelected = clients.length > 0 && clients.every(function (c) { return selectedClientKeys.has(c.key); });
+                const toggleAllBtn = document.getElementById('toggleSelectAllClientsBtn');
+                toggleAllBtn.classList.toggle('hidden', clients.length === 0);
+                toggleAllBtn.textContent = allVisibleSelected ? 'Deseleziona tutte' : 'Seleziona tutte';
+
+                const bulkBar = document.getElementById('clientsBulkBar');
+                const selectedCount = selectedClientKeys.size;
+                bulkBar.classList.toggle('hidden', selectedCount === 0);
+                document.getElementById('clientsSelectedCount').textContent =
+                    selectedCount + ' client' + (selectedCount === 1 ? 'e selezionata' : 'i selezionate');
+
+                document.getElementById('clientsCountBadge').textContent = clients.length + ' client' + (clients.length === 1 ? 'e' : 'i');
+                const container = document.getElementById('clientsContainer');
+                const empty = document.getElementById('clientsEmpty');
+                container.innerHTML = '';
+
+                if (clients.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+
+                clients.forEach(function (c) {
+                    const note = clientNotes[c.key] || {};
+                    const isChecked = selectedClientKeys.has(c.key);
+
+                    const card = document.createElement('div');
+                    card.className = 'w-full bg-white rounded-3xl p-4 shadow-sm border transition-all flex items-center justify-between gap-3 ' +
+                        (isChecked ? 'border-roseDeep bg-blush/20' : 'border-roseSoft/25 hover:border-roseDeep/40');
+
+                    card.innerHTML =
+                        '<div class="flex items-center gap-3 min-w-0 flex-1">' +
+                            '<label class="relative flex items-center justify-center p-1 cursor-pointer shrink-0" title="Seleziona cliente">' +
+                                '<input type="checkbox" data-client-check="' + escapeHtml(c.key) + '"' + (isChecked ? ' checked' : '') +
+                                    ' class="client-checkbox w-5 h-5 rounded-lg accent-roseDeep cursor-pointer">' +
+                            '</label>' +
+                            '<button type="button" data-client="' + escapeHtml(c.key) + '" class="open-client-card-btn flex items-center gap-3 min-w-0 flex-1 text-left">' +
+                                '<div class="w-10 h-10 rounded-2xl bg-blush text-roseDeep font-serif font-bold text-base flex items-center justify-center shrink-0">' +
+                                    escapeHtml((c.name || '?').charAt(0).toUpperCase()) +
+                                '</div>' +
+                                '<div class="min-w-0">' +
+                                    '<p class="font-semibold text-ink text-sm truncate">' + escapeHtml(c.name) + '</p>' +
+                                    '<p class="text-[11px] text-muted truncate">' + (c.phone ? escapeHtml(c.phone) : 'Nessun telefono') + ' • ' + c.appts.length + ' visit' + (c.appts.length === 1 ? 'a' : 'e') + '</p>' +
+                                    (note.delicate ? '<p class="text-[10px] text-amber-700 truncate mt-0.5">Note: ' + escapeHtml(note.delicate) + '</p>' : '') +
+                                '</div>' +
+                            '</button>' +
+                        '</div>' +
+                        '<div class="text-right shrink-0">' +
+                            '<p class="text-xs font-bold text-blue-800">' + formatEuro(c.totalSpent) + '</p>' +
+                            '<p class="text-[10px] text-muted">' + formatDateIT(c.lastDate) + '</p>' +
+                        '</div>';
+
+                    card.querySelector('.client-checkbox').addEventListener('change', function (e) {
+                        const key = e.target.dataset.clientCheck;
+                        if (e.target.checked) selectedClientKeys.add(key);
+                        else selectedClientKeys.delete(key);
+                        renderClienti();
+                    });
+
+                    card.querySelector('.open-client-card-btn').addEventListener('click', function () {
+                        openClientModal(c.key);
+                    });
+
+                    container.appendChild(card);
+                });
+
+                // Espone riferimento per toggle seleziona/deseleziona visibili
+                toggleAllBtn.onclick = function () {
+                    if (allVisibleSelected) {
+                        visibleKeys.forEach(function (k) { selectedClientKeys.delete(k); });
+                    } else {
+                        visibleKeys.forEach(function (k) { selectedClientKeys.add(k); });
+                    }
+                    renderClienti();
+                };
+            }
+
+            function openRemoveClientsModal(keys) {
+                if (!keys || keys.length === 0) return;
+                pendingClientKeysToRemove = keys.slice();
+                const map = buildClientsMap();
+                const names = keys.map(function (k) { return (map[k] && map[k].name) || 'Cliente'; });
+                const apptCount = appointments.filter(function (a) {
+                    return keys.includes(getClientKey(a.clientName, a.clientPhone));
+                }).length;
+
+                document.getElementById('removeClientsTitle').textContent =
+                    keys.length === 1 ? 'Rimuovi ' + names[0] : 'Rimuovi ' + keys.length + ' clienti selezionate';
+                document.getElementById('removeClientsSummary').textContent =
+                    'Clienti: ' + names.join(', ') + '. Trovat' + (apptCount === 1 ? 'o ' : 'i ') + apptCount + ' appuntament' + (apptCount === 1 ? 'o associato.' : 'i associati.');
+
+                const defaultRadio = document.querySelector('input[name="removeClientMode"][value="notes_only"]');
+                if (defaultRadio) defaultRadio.checked = true;
+
+                const m = document.getElementById('removeClientsModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeRemoveClientsModal() {
+                pendingClientKeysToRemove = [];
+                const m = document.getElementById('removeClientsModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            function openClientModal(key) {
+                const map = buildClientsMap();
+                const c = map[key];
+                if (!c) return;
+                activeClientKey = key;
+
+                document.getElementById('cpName').textContent = c.name;
+                document.getElementById('cpPhone').textContent = c.phone ? '+39 ' + c.phone : 'Telefono non inserito';
+                document.getElementById('cpVisits').textContent = c.appts.length;
+                document.getElementById('cpSpent').textContent = formatEuro(c.totalSpent);
+                document.getElementById('cpLastVisit').textContent = formatDateIT(c.lastDate);
+
+                const saved = clientNotes[key] || { pref: '', delicate: '' };
+                document.getElementById('cpPref').value = saved.pref || '';
+                document.getElementById('cpDelicate').value = saved.delicate || '';
+
+                const hList = document.getElementById('cpHistoryList');
+                hList.innerHTML = '';
+                const sorted = c.appts.slice().sort(function (a, b) {
+                    return (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time);
+                });
+                sorted.forEach(function (a) {
+                    const row = document.createElement('div');
+                    row.className = 'p-3 rounded-2xl bg-cipria border border-roseSoft/20 flex items-center justify-between gap-2 text-xs';
+                    row.innerHTML =
+                        '<div>' +
+                            '<p class="font-semibold text-ink">' + escapeHtml(a.treatment) + '</p>' +
+                            '<p class="text-[11px] text-muted">' + formatDateIT(a.date) + ' alle ' + escapeHtml(a.time) + '</p>' +
+                        '</div>' +
+                        '<div class="text-right">' +
+                            '<p class="font-bold text-ink">' + formatEuro(a.price) + '</p>' +
+                            '<span class="inline-block mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-full border ' + getStatusClasses(a.status) + '">' + escapeHtml(a.status) + '</span>' +
+                        '</div>';
+                    hList.appendChild(row);
+                });
+
+                const modal = document.getElementById('clientModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            // --- INCASSI ---
+            function renderIncassi() {
+                const today = getTodayISO();
+                const weekStart = getStartOfWeekISO();
+                const weekEnd = getEndOfWeekISO();
+                const monthPrefix = today.slice(0, 7);
+
+                document.getElementById('incassiOggiDate').textContent = formatDateIT(today);
+
+                let dDone = 0, dPlan = 0, wDone = 0, wPlan = 0, mDone = 0, mPlan = 0;
+
+                appointments.forEach(function (a) {
+                    const p = parseFloat(a.price) || 0;
+                    const isDone = a.status === 'Completato';
+                    const isPlanned = a.status === 'Confermato' || a.status === 'In attesa';
+
+                    if (a.date === today) {
+                        if (isDone) dDone += p;
+                        if (isPlanned) dPlan += p;
+                    }
+                    if (a.date >= weekStart && a.date <= weekEnd) {
+                        if (isDone) wDone += p;
+                        if (isPlanned) wPlan += p;
+                    }
+                    if (a.date.startsWith(monthPrefix)) {
+                        if (isDone) mDone += p;
+                        if (isPlanned) mPlan += p;
+                    }
+                });
+
+                document.getElementById('incassiOggiDone').textContent = formatEuro(dDone);
+                document.getElementById('incassiOggiPlanned').textContent = formatEuro(dPlan);
+                document.getElementById('incassiWeekDone').textContent = formatEuro(wDone);
+                document.getElementById('incassiWeekPlanned').textContent = formatEuro(wPlan);
+                document.getElementById('incassiMonthDone').textContent = formatEuro(mDone);
+                document.getElementById('incassiMonthPlanned').textContent = formatEuro(mPlan);
+
+                const tx = document.getElementById('transactionsList');
+                tx.innerHTML = '';
+                const list = appointments
+                    .filter(function (a) { return a.date.startsWith(monthPrefix) && a.status !== 'No-show'; })
+                    .sort(function (a, b) { return (b.date + ' ' + b.time).localeCompare(a.date + ' ' + a.time); });
+
+                if (list.length === 0) {
+                    tx.innerHTML = '<p class="text-xs text-muted py-3 text-center">Nessun movimento in questo mese.</p>';
+                    return;
+                }
+
+                list.forEach(function (a) {
+                    const row = document.createElement('div');
+                    row.className = 'py-2.5 flex items-center justify-between gap-2 text-xs';
+                    row.innerHTML =
+                        '<div class="min-w-0">' +
+                            '<p class="font-semibold text-ink truncate">' + escapeHtml(a.clientName) + ' <span class="font-normal text-muted">— ' + escapeHtml(a.treatment) + '</span></p>' +
+                            '<p class="text-[11px] text-muted">' + formatDateIT(a.date) + ' • ' + escapeHtml(a.status) + '</p>' +
+                        '</div>' +
+                        '<span class="font-bold shrink-0 ' + (a.status === 'Completato' ? 'text-blue-800' : 'text-roseDeep') + '">' + formatEuro(a.price) + '</span>';
+                    tx.appendChild(row);
+                });
+            }
+
+            // --- NAVIGAZIONE VISTE ---
+            function switchView(view) {
+                currentView = view;
+                document.getElementById('viewAgenda').classList.toggle('hidden', view !== 'agenda');
+                document.getElementById('viewClienti').classList.toggle('hidden', view !== 'clienti');
+                document.getElementById('viewIncassi').classList.toggle('hidden', view !== 'incassi');
+
+                document.querySelectorAll('.nav-tab').forEach(function (t) {
+                    const active = t.dataset.view === view;
+                    t.classList.toggle('text-roseDeep', active);
+                    t.classList.toggle('text-muted', !active);
+                });
+
+                if (view === 'agenda') renderAgenda();
+                if (view === 'clienti') renderClienti();
+                if (view === 'incassi') renderIncassi();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // --- MODALE APPUNTAMENTO ---
+            function openApptModal(appt, presetDate) {
+                document.getElementById('appointmentForm').reset();
+                if (appt) {
+                    document.getElementById('editingApptId').value = appt.id;
+                    document.getElementById('apptModalTitle').textContent = 'Modifica / Sposta';
+                    document.getElementById('apptModalSubtitle').classList.remove('hidden');
+                    document.getElementById('saveApptBtnText').textContent = 'Salva Modifiche';
+                    document.getElementById('fClientName').value = appt.clientName || '';
+                    document.getElementById('fClientPhone').value = appt.clientPhone || '';
+                    document.getElementById('fTreatment').value = appt.treatment || 'Copertura gel';
+                    document.getElementById('fStatus').value = appt.status || 'Confermato';
+                    document.getElementById('fDate').value = appt.date || getTodayISO();
+                    document.getElementById('fTime').value = appt.time || '10:00';
+                    document.getElementById('fDuration').value = appt.duration || 60;
+                    document.getElementById('fPrice').value = appt.price || '';
+                    document.getElementById('fNotes').value = appt.notes || '';
+                } else {
+                    document.getElementById('editingApptId').value = '';
+                    document.getElementById('apptModalTitle').textContent = 'Nuovo Appuntamento';
+                    document.getElementById('apptModalSubtitle').classList.add('hidden');
+                    document.getElementById('saveApptBtnText').textContent = 'Salva Appuntamento';
+                    document.getElementById('fDate').value = presetDate || selectedDateISO || getTodayISO();
+                    document.getElementById('fTime').value = '10:00';
+                    document.getElementById('fStatus').value = 'Confermato';
+                }
+                const m = document.getElementById('appointmentModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            function closeApptModal() {
+                const m = document.getElementById('appointmentModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            }
+
+            // --- EVENTI ---
+            document.querySelectorAll('.nav-tab').forEach(function (t) {
+                t.addEventListener('click', function () { switchView(t.dataset.view); });
+            });
+
+            document.querySelectorAll('.filter-pill').forEach(function (p) {
+                p.addEventListener('click', function () {
+                    currentFilter = p.dataset.filter;
+                    if (currentFilter === 'oggi') {
+                        const now = new Date();
+                        calYear = now.getFullYear();
+                        calMonth = now.getMonth();
+                        selectedDateISO = getTodayISO();
+                    }
+                    syncFilterPills();
+                    renderAgenda();
+                });
+            });
+
+            document.getElementById('calPrevMonth').addEventListener('click', function () {
+                calMonth--;
+                if (calMonth < 0) { calMonth = 11; calYear--; }
+                renderCalendar();
+            });
+            document.getElementById('calNextMonth').addEventListener('click', function () {
+                calMonth++;
+                if (calMonth > 11) { calMonth = 0; calYear++; }
+                renderCalendar();
+            });
+            document.getElementById('calTodayBtn').addEventListener('click', function () {
+                const now = new Date();
+                calYear = now.getFullYear();
+                calMonth = now.getMonth();
+                selectedDateISO = getTodayISO();
+                currentFilter = 'giorno';
+                syncFilterPills();
+                renderAgenda();
+            });
+
+            document.getElementById('addInSelectedDayBtn').addEventListener('click', function () {
+                openApptModal(null, selectedDateISO);
+            });
+            document.getElementById('closeApptModalBtn').addEventListener('click', closeApptModal);
+
+            const globalSearch = document.getElementById('globalSearch');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            globalSearch.addEventListener('input', function () {
+                searchQuery = globalSearch.value.trim();
+                clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                if (currentView === 'agenda') renderAgenda();
+                if (currentView === 'clienti') renderClienti();
+            });
+            clearSearchBtn.addEventListener('click', function () {
+                globalSearch.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                if (currentView === 'agenda') renderAgenda();
+                if (currentView === 'clienti') renderClienti();
+            });
+
+            document.getElementById('appointmentForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const editId = document.getElementById('editingApptId').value;
+                const data = {
+                    clientName: document.getElementById('fClientName').value.trim(),
+                    clientPhone: document.getElementById('fClientPhone').value.trim(),
+                    treatment: document.getElementById('fTreatment').value,
+                    status: document.getElementById('fStatus').value,
+                    date: document.getElementById('fDate').value,
+                    time: document.getElementById('fTime').value,
+                    duration: parseInt(document.getElementById('fDuration').value, 10) || 60,
+                    price: parseFloat(document.getElementById('fPrice').value) || 0,
+                    notes: document.getElementById('fNotes').value.trim()
+                };
+
+                if (editId) {
+                    const idx = appointments.findIndex(function (x) { return x.id === editId; });
+                    if (idx !== -1) {
+                        const old = appointments[idx];
+                        const changedTime = old.date !== data.date || old.time !== data.time;
+                        const updated = Object.assign({}, old, data, {
+                            rescheduled: changedTime ? true : old.rescheduled,
+                            previousDate: changedTime ? old.date : old.previousDate,
+                            previousTime: changedTime ? old.time : old.previousTime
+                        });
+                        appointments[idx] = updated;
+                        saveAppointments(appointments);
+                        selectedDateISO = updated.date;
+                        closeApptModal();
+                        switchView(currentView);
+
+                        if (changedTime) {
+                            document.getElementById('rescheduleModalText').textContent = 'Hai spostato ' + updated.clientName + ' al ' + formatDateIT(updated.date) + ' alle ' + updated.time + '. Vuoi avvisarla subito su WhatsApp?';
+                            document.getElementById('rescheduleWaLink').href = getWaChangeUrl(updated);
+                            const rm = document.getElementById('rescheduleModal');
+                            rm.classList.remove('hidden');
+                            rm.classList.add('flex');
+                        } else {
+                            showToast('Appuntamento aggiornato!');
+                        }
+                    }
+                } else {
+                    appointments.push(Object.assign({ id: 'appt-' + Date.now(), rescheduled: false }, data));
+                    saveAppointments(appointments);
+                    selectedDateISO = data.date;
+                    closeApptModal();
+                    switchView('agenda');
+                    showToast('Appuntamento salvato!');
+                }
+            });
+
+            document.getElementById('closeClientModalBtn').addEventListener('click', function () {
+                const m = document.getElementById('clientModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+            document.getElementById('saveClientNotesBtn').addEventListener('click', function () {
+                if (!activeClientKey) return;
+                clientNotes[activeClientKey] = {
+                    pref: document.getElementById('cpPref').value.trim(),
+                    delicate: document.getElementById('cpDelicate').value.trim()
+                };
+                saveClientNotes(clientNotes);
+                showToast('Scheda cliente salvata!');
+                if (currentView === 'clienti') renderClienti();
+            });
+
+            document.getElementById('removeSingleClientBtn').addEventListener('click', function () {
+                if (!activeClientKey) return;
+                const key = activeClientKey;
+                const cm = document.getElementById('clientModal');
+                cm.classList.add('hidden');
+                cm.classList.remove('flex');
+                openRemoveClientsModal([key]);
+            });
+
+            document.getElementById('clearClientSelectionBtn').addEventListener('click', function () {
+                selectedClientKeys.clear();
+                renderClienti();
+            });
+
+            document.getElementById('bulkRemoveClientsBtn').addEventListener('click', function () {
+                openRemoveClientsModal(Array.from(selectedClientKeys));
+            });
+
+            document.getElementById('cancelRemoveClientsBtn').addEventListener('click', closeRemoveClientsModal);
+
+            document.getElementById('confirmRemoveClientsBtn').addEventListener('click', function () {
+                if (!pendingClientKeysToRemove.length) return;
+                const checkedRadio = document.querySelector('input[name="removeClientMode"]:checked');
+                const mode = checkedRadio ? checkedRadio.value : 'notes_only';
+                const targetSet = new Set(pendingClientKeysToRemove);
+
+                targetSet.forEach(function (k) {
+                    delete clientNotes[k];
+                    selectedClientKeys.delete(k);
+                });
+                saveClientNotes(clientNotes);
+
+                if (mode === 'with_appts') {
+                    appointments = appointments.filter(function (a) {
+                        return !targetSet.has(getClientKey(a.clientName, a.clientPhone));
+                    });
+                    saveAppointments(appointments);
+                    showToast('Clienti e appuntamenti rimossi');
+                } else {
+                    showToast('Scheda e note clienti rimosse');
+                }
+
+                closeRemoveClientsModal();
+                renderAgenda();
+                if (currentView === 'clienti') renderClienti();
+                if (currentView === 'incassi') renderIncassi();
+            });
+
+            document.getElementById('closeRescheduleModalBtn').addEventListener('click', function () {
+                const m = document.getElementById('rescheduleModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+            document.getElementById('rescheduleWaLink').addEventListener('click', function () {
+                const m = document.getElementById('rescheduleModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+
+            document.getElementById('cancelDeleteBtn').addEventListener('click', function () {
+                pendingDeleteId = null;
+                const m = document.getElementById('deleteModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+            document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+                if (pendingDeleteId) {
+                    appointments = appointments.filter(function (x) { return x.id !== pendingDeleteId; });
+                    saveAppointments(appointments);
+                    switchView(currentView);
+                    showToast('Appuntamento eliminato');
+                }
+                pendingDeleteId = null;
+                const m = document.getElementById('deleteModal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            });
+
+            // Avvio iniziale
+            renderAgenda();
+        })();
+    </script>
+</body>
+</html>
